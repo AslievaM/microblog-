@@ -108,3 +108,5 @@ Traceback (most recent call last):
     return getattr(obj, attribute)
 jinja2.exceptions.UndefinedError: 'form' is undefined
 2026-05-16 11:25:26,048 INFO: Microblog startup [in /Users/maryamaslievaicloud.com/PycharmProjects/WADflask/microblog/app/__init__.py:79]
+2026-05-16 13:24:24,827 INFO: Microblog startup [in /Users/maryamaslievaicloud.com/PycharmProjects/WADflask/microblog/app/__init__.py:79]
+2026-05-16 13:34:25,132 INFO: Microblog startup [in /Users/maryamaslievaicloud.com/PycharmProjects/WADflask/microblog/app/__init__.py:79]
