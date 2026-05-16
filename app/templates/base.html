@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% if title %}
+        <title>{{ title }} - Microblog</title>
+    {% else %}
+        <title>Microblog</title>
+    {% endif %}
+</head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+<script>
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+}
+</script>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        🌙 Theme
+    </button>
+    <div class="navbar">
+        <b>Microblog:</b>
+        <a href="{{ url_for('main.index') }}">Home</a>
+        <a href="{{ url_for('main.explore') }}">Explore</a>
+        {% if current_user.is_anonymous %}
+            <a href="{{ url_for('auth.login') }}">Login</a>
+        {% else %}
+            {% if g.search_form %}
+            <form action="{{ url_for('main.search') }}" method="get" style="display:inline">
+                {{ g.search_form.hidden_tag() }}
+                {{ g.search_form.q(size=20, placeholder='Search...') }}
+                {{ g.search_form.submit() }}
+            </form>
+            {% endif %}
+            <a href="{{ url_for('main.user', username=current_user.username) }}">Profile</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        {% endif %}
+    </div>
+    <hr>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul class="flash-messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
